@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🩹 First Aid in English!</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF6B9D;
+    --purple: #A855F7;
+    --blue: #3B82F6;
+    --cyan: #06B6D4;
+    --green: #22C55E;
+    --yellow: #FACC15;
+    --orange: #FB923C;
+    --red: #EF4444;
+    --bg: #FFF5FC;
+    --card: #ffffff;
+    --shadow: 0 8px 32px rgba(168,85,247,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* FLOATING BUBBLES */
+  .bubble {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.13;
+    animation: floatBubble linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes floatBubble {
+    0% { transform: translateY(110vh) scale(0.7); opacity: 0.10; }
+    80% { opacity: 0.18; }
+    100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #FF6B9D 0%, #A855F7 40%, #3B82F6 100%);
+    padding: 28px 20px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 30px rgba(168,85,247,0.25);
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    animation: bgScroll 12s linear infinite;
+  }
+  @keyframes bgScroll { from {background-position:0 0} to {background-position:60px 60px} }
+
+  .header-emoji { font-size: 3.2rem; display: block; animation: bounce 1.2s infinite alternate; }
+  @keyframes bounce { from {transform:translateY(0)} to {transform:translateY(-10px)} }
+
+  .header h1 {
+    font-family: 'Fredoka One', cursive;
+    color: white;
+    font-size: 2.6rem;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.18);
+    position: relative;
+    z-index: 1;
+    letter-spacing: 1px;
+  }
+  .header p {
+    color: rgba(255,255,255,0.92);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: white;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-label { font-weight: 800; color: var(--purple); font-size: 0.95rem; white-space: nowrap; }
+  .progress-bar-bg {
+    flex: 1;
+    height: 16px;
+    background: #F3E8FF;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    border-radius: 99px;
+    transition: width 0.6s cubic-bezier(.4,2,.6,1);
+    width: 0%;
+  }
+  .stars-display { font-size: 1.2rem; font-weight: 900; color: var(--yellow); text-shadow: 0 1px 3px rgba(0,0,0,0.18); }
+
+  /* SECTIONS NAV */
+  .section-nav {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 16px 20px;
+    scrollbar-width: none;
+  }
+  .section-nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: white;
+    border: 2.5px solid #E9D5FF;
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+    color: var(--purple);
+    transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(168,85,247,0.3);
+  }
+
+  /* SECTIONS */
+  .section {
+    display: none;
+    padding: 20px;
+    animation: fadeIn 0.4s ease;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn { from {opacity:0;transform:translateY(18px)} to {opacity:1;transform:none} }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--purple);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-subtitle {
+    color: #6B7280;
+    font-weight: 700;
+    margin-bottom: 22px;
+    font-size: 1rem;
+  }
+
+  /* VOCAB CARD */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .vocab-card {
+    background: white;
+    border-radius: 20px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  .vocab-card:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 12px 36px rgba(168,85,247,0.18); }
+  .vocab-card .card-emoji { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+  .vocab-card .card-en {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.05rem;
+    color: #1F2937;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .vocab-card .card-es {
+    font-size: 0.82rem;
+    color: #9CA3AF;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .sound-btn {
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sound-btn:hover { transform: scale(1.08); }
+  .sound-btn:active { transform: scale(0.95); }
+
+  /* color variants */
+  .vc-0 { border-color: #FCA5A5; background: linear-gradient(145deg,#FFF5F5,#FFF); }
+  .vc-1 { border-color: #FDE68A; background: linear-gradient(145deg,#FFFBEB,#FFF); }
+  .vc-2 { border-color: #A7F3D0; background: linear-gradient(145deg,#ECFDF5,#FFF); }
+  .vc-3 { border-color: #BAE6FD; background: linear-gradient(145deg,#F0F9FF,#FFF); }
+  .vc-4 { border-color: #DDD6FE; background: linear-gradient(145deg,#F5F3FF,#FFF); }
+  .vc-5 { border-color: #FBCFE8; background: linear-gradient(145deg,#FDF2F8,#FFF); }
+  .vc-6 { border-color: #FED7AA; background: linear-gradient(145deg,#FFF7ED,#FFF); }
+  .vc-7 { border-color: #D9F99D; background: linear-gradient(145deg,#F7FEE7,#FFF); }
+  .vc-8 { border-color: #C7D2FE; background: linear-gradient(145deg,#EEF2FF,#FFF); }
+  .vc-9 { border-color: #F9A8D4; background: linear-gradient(145deg,#FFF0F6,#FFF); }
+  .vc-10 { border-color: #6EE7B7; background: linear-gradient(145deg,#ECFDF5,#FFF); }
+  .vc-11 { border-color: #FCA5A5; background: linear-gradient(145deg,#FFF5F5,#FFF); }
+
+  /* GAME BOX */
+  .game-box {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    border: 3px solid #F3E8FF;
+  }
+  .game-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.35rem;
+    color: var(--pink);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .game-instructions {
+    background: #F5F3FF;
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #5B21B6;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--purple);
+  }
+
+  /* MATCHING GAME */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .match-col { display: flex; flex-direction: column; gap: 10px; }
+  .match-item {
+    background: #F9FAFB;
+    border: 2.5px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-size: 0.95rem;
+    user-select: none;
+  }
+  .match-item:hover { border-color: var(--purple); background: #F5F3FF; transform: scale(1.02); }
+  .match-item.selected { border-color: var(--pink); background: #FFF0F6; transform: scale(1.03); }
+  .match-item.correct { border-color: var(--green); background: #DCFCE7; color: #166534; animation: pop 0.3s; }
+  .match-item.wrong { border-color: var(--red); background: #FEE2E2; animation: shake 0.35s; }
+  @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.15)} 100%{transform:scale(1)} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+  /* FILL IN BLANKS */
+  .fill-item {
+    background: #F9FAFB;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border: 2px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .fill-emoji { font-size: 1.8rem; flex-shrink: 0; }
+  .fill-sentence { font-weight: 700; color: #374151; flex: 1; font-size: 0.97rem; }
+  .fill-input {
+    border: 2.5px solid #DDD6FE;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #1F2937;
+    width: 160px;
+    transition: border-color 0.2s;
+    outline: none;
+    background: white;
+  }
+  .fill-input:focus { border-color: var(--purple); }
+  .fill-input.correct { border-color: var(--green); background: #DCFCE7; }
+  .fill-input.wrong { border-color: var(--red); background: #FEE2E2; }
+
+  /* WORD SEARCH */
+  .wordsearch-wrap {
+    overflow-x: auto;
+  }
+  .ws-grid {
+    display: inline-grid;
+    gap: 3px;
+    margin-bottom: 14px;
+  }
+  .ws-cell {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s, color 0.15s;
+    background: #F9FAFB;
+    border: 2px solid #E5E7EB;
+    color: #374151;
+    text-transform: uppercase;
+  }
+  .ws-cell:hover { background: #EDE9FE; border-color: var(--purple); }
+  .ws-cell.selected { background: #DDD6FE; border-color: var(--purple); color: var(--purple); }
+  .ws-cell.found-0 { background: #FCA5A5; border-color: #EF4444; color: #7F1D1D; }
+  .ws-cell.found-1 { background: #FDE68A; border-color: #CA8A04; color: #78350F; }
+  .ws-cell.found-2 { background: #A7F3D0; border-color: #059669; color: #064E3B; }
+  .ws-cell.found-3 { background: #BAE6FD; border-color: #0284C7; color: #0C4A6E; }
+  .ws-cell.found-4 { background: #DDD6FE; border-color: #7C3AED; color: #4C1D95; }
+  .ws-cell.found-5 { background: #FBCFE8; border-color: #EC4899; color: #831843; }
+  .ws-word-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ws-word-tag {
+    background: #F3F4F6;
+    border: 2px solid #E5E7EB;
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: #374151;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .ws-word-tag.found { background: var(--green); color: white; border-color: var(--green); text-decoration: line-through; }
+
+  /* MEMORY GAME */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .mem-card {
+    aspect-ratio: 1;
+    border-radius: 16px;
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.45s;
+  }
+  .mem-card.flipped { transform: rotateY(180deg); }
+  .mem-card.matched { transform: rotateY(180deg); pointer-events: none; }
+  .mem-front, .mem-back {
+    position: absolute; inset: 0;
+    border-radius: 16px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.05rem;
+    padding: 6px;
+    text-align: center;
+  }
+  .mem-front {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: white;
+    font-size: 1.8rem;
+    box-shadow: 0 4px 16px rgba(168,85,247,0.3);
+    border: 3px solid rgba(255,255,255,0.3);
+  }
+  .mem-back {
+    background: white;
+    color: #1F2937;
+    transform: rotateY(180deg);
+    border: 3px solid #DDD6FE;
+    box-shadow: 0 4px 16px rgba(168,85,247,0.12);
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.82rem;
+  }
+  .mem-back .mem-emoji { font-size: 1.6rem; }
+  .mem-card.matched .mem-back { background: #DCFCE7; border-color: var(--green); }
+
+  /* QUIZ */
+  .quiz-question {
+    background: linear-gradient(135deg, #F5F3FF, #FFF0F6);
+    border-radius: 18px;
+    padding: 22px 20px;
+    margin-bottom: 18px;
+    border: 2px solid #DDD6FE;
+  }
+  .quiz-q-text { font-weight: 800; font-size: 1.1rem; color: #1F2937; margin-bottom: 6px; }
+  .quiz-emoji-hint { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quiz-opt {
+    background: white;
+    border: 2.5px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+  }
+  .quiz-opt:hover { border-color: var(--purple); background: #F5F3FF; }
+  .quiz-opt.correct { border-color: var(--green); background: #DCFCE7; color: #166534; animation: pop 0.3s; }
+  .quiz-opt.wrong { border-color: var(--red); background: #FEE2E2; color: #7F1D1D; }
+  .quiz-opt.disabled { pointer-events: none; opacity: 0.7; }
+  .quiz-feedback { margin-top: 12px; font-weight: 800; font-size: 1rem; display: none; border-radius: 10px; padding: 10px 14px; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: #DCFCE7; color: #166534; }
+  .quiz-feedback.bad { background: #FEE2E2; color: #7F1D1D; }
+
+  /* DRAG & DROP */
+  .drag-zone { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; min-height: 54px; }
+  .drag-chip {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: white;
+    border-radius: 50px;
+    padding: 9px 18px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: grab;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 12px rgba(168,85,247,0.22);
+    user-select: none;
+  }
+  .drag-chip:hover { transform: scale(1.06); box-shadow: 0 6px 18px rgba(168,85,247,0.32); }
+  .drag-chip.dragging { opacity: 0.5; transform: scale(1.1); cursor: grabbing; }
+  .drop-target {
+    background: #F9FAFB;
+    border: 2.5px dashed #DDD6FE;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    transition: border-color 0.2s, background 0.2s;
+    flex-wrap: wrap;
+  }
+  .drop-target.over { border-color: var(--purple); background: #F5F3FF; }
+  .drop-target.correct { border-color: var(--green); background: #DCFCE7; }
+  .drop-target.wrong { border-color: var(--red); background: #FEE2E2; }
+  .drop-label { font-weight: 700; color: #6B7280; font-size: 0.9rem; flex: 1; }
+  .drop-answer { font-weight: 800; color: #374151; }
+
+  /* BUTTON */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    box-shadow: 0 6px 20px rgba(168,85,247,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(168,85,247,0.38); }
+  .btn-success {
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    color: white;
+    box-shadow: 0 6px 20px rgba(6,182,212,0.3);
+  }
+  .btn-orange {
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: white;
+    box-shadow: 0 6px 20px rgba(251,146,60,0.3);
+  }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* RESULT */
+  .result-box {
+    background: linear-gradient(135deg, #F5F3FF, #FFF0F6);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid #DDD6FE;
+    margin-top: 16px;
+    display: none;
+  }
+  .result-box.show { display: block; animation: fadeIn 0.4s; }
+  .result-score { font-family: 'Fredoka One', cursive; font-size: 2.5rem; color: var(--purple); }
+  .result-msg { font-weight: 800; color: #374151; font-size: 1.05rem; margin-top: 6px; }
+
+  /* CONGRATS */
+  .confetti-box {
+    background: linear-gradient(135deg, #FFF0F6, #F5F3FF, #EFF6FF);
+    border-radius: 24px;
+    padding: 30px 24px;
+    text-align: center;
+    border: 3px solid #DDD6FE;
+  }
+  .confetti-emoji { font-size: 3.5rem; animation: spin 1.5s linear infinite; display: block; }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  .confetti-title { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--purple); margin: 12px 0 6px; }
+  .confetti-msg { font-weight: 700; color: #6B7280; font-size: 1rem; }
+
+  /* SPEAKING CARD */
+  .speak-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 2.5px solid #E9D5FF;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(168,85,247,0.09);
+  }
+  .speak-emoji { font-size: 2.2rem; flex-shrink: 0; }
+  .speak-text { flex: 1; }
+  .speak-en { font-family: 'Fredoka One', cursive; font-size: 1.15rem; color: #1F2937; }
+  .speak-es { font-size: 0.88rem; color: #9CA3AF; font-weight: 700; }
+  .speak-phonetic { font-size: 0.82rem; color: var(--purple); font-weight: 700; margin-top: 2px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--purple);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    z-index: 9999;
+    transition: transform 0.35s cubic-bezier(.4,2,.6,1), opacity 0.35s;
+    opacity: 0;
+    box-shadow: 0 8px 24px rgba(168,85,247,0.35);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 500px) {
+    .header h1 { font-size: 1.9rem; }
+    .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    .memory-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .match-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .badge { display: inline-block; background: linear-gradient(135deg,var(--yellow),var(--orange)); color: white; font-weight: 900; padding: 3px 12px; border-radius: 50px; font-size: 0.8rem; margin-left: 8px; vertical-align: middle; }
+
+  .typing-game-word {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    color: var(--purple);
+    text-align: center;
+    margin: 10px 0 4px;
+  }
+  .typing-input {
+    width: 100%;
+    border: 3px solid #DDD6FE;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s;
+    margin-top: 8px;
+  }
+  .typing-input:focus { border-color: var(--purple); }
+
+  .sentence-scramble span {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: white;
+    border-radius: 50px;
+    padding: 7px 16px;
+    font-weight: 800;
+    margin: 4px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    font-size: 0.95rem;
+    box-shadow: 0 3px 10px rgba(59,130,246,0.25);
+  }
+  .sentence-scramble span:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(59,130,246,0.3); }
+  .sentence-scramble span.used { background: #E5E7EB; color: #9CA3AF; cursor: default; transform: none; }
+  .sentence-answer {
+    min-height: 48px;
+    border: 2.5px dashed #BAE6FD;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .sentence-answer span {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border-radius: 50px;
+    padding: 7px 16px;
+    font-weight: 800;
+    margin: 2px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 0.15s;
+    box-shadow: 0 3px 10px rgba(168,85,247,0.22);
+  }
+  .sentence-answer span:hover { transform: scale(1.05); }
+
+  .counter-pill {
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: white;
+    border-radius: 50px;
+    padding: 4px 14px;
+    font-weight: 900;
+    font-size: 0.88rem;
+    display: inline-block;
+    margin-left: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Bubbles -->
+<div class="bubble" style="width:80px;height:80px;background:var(--pink);left:5%;animation-duration:14s;animation-delay:0s;"></div>
+<div class="bubble" style="width:50px;height:50px;background:var(--purple);left:20%;animation-duration:18s;animation-delay:3s;"></div>
+<div class="bubble" style="width:100px;height:100px;background:var(--blue);left:40%;animation-duration:22s;animation-delay:7s;"></div>
+<div class="bubble" style="width:60px;height:60px;background:var(--yellow);left:65%;animation-duration:16s;animation-delay:2s;"></div>
+<div class="bubble" style="width:70px;height:70px;background:var(--green);left:80%;animation-duration:20s;animation-delay:5s;"></div>
+<div class="bubble" style="width:45px;height:45px;background:var(--orange);left:90%;animation-duration:12s;animation-delay:9s;"></div>
+
+<!-- HEADER -->
+<div class="header">
+  <span class="header-emoji">🩹</span>
+  <h1>First Aid in English!</h1>
+  <p>🌟 ¡Aprende vocabulario de primeros auxilios jugando! 🌟</p>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <span class="progress-label">🚀 Progreso:</span>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <span class="stars-display" id="starsDisplay">⭐ 0</span>
+</div>
+
+<!-- NAV -->
+<div class="section-nav" id="sectionNav">
+  <button class="nav-btn active" onclick="goSection(0)">📚 Vocabulario</button>
+  <button class="nav-btn" onclick="goSection(1)">🔊 Pronunciación</button>
+  <button class="nav-btn" onclick="goSection(2)">🧩 Relacionar</button>
+  <button class="nav-btn" onclick="goSection(3)">🃏 Memoria</button>
+  <button class="nav-btn" onclick="goSection(4)">❓ Quiz</button>
+  <button class="nav-btn" onclick="goSection(5)">✍️ Escribe</button>
+  <button class="nav-btn" onclick="goSection(6)">🔍 Sopa de Letras</button>
+  <button class="nav-btn" onclick="goSection(7)">🏆 ¡Final!</button>
+</div>
+
+<!-- ===== SECTION 0: VOCABULARIO ===== -->
+<div class="section active" id="sec0">
+  <div class="section-title">📚 Vocabulario del Botiquín</div>
+  <div class="section-subtitle">¡Toca cada tarjeta y escucha cómo se pronuncia en inglés! 🔊</div>
+  <div class="vocab-grid" id="vocabGrid"></div>
+  <div style="text-align:center;margin-top:10px;">
+    <button class="btn btn-primary" onclick="goSection(1)">¡Siguiente: Pronunciación! →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 1: PRONUNCIACION ===== -->
+<div class="section" id="sec1">
+  <div class="section-title">🔊 ¡Escucha y Practica!</div>
+  <div class="section-subtitle">Escucha cada palabra y repítela en voz alta. ¡Tú puedes! 💪</div>
+  <div id="speakList"></div>
+  <div style="text-align:center;margin-top:14px;">
+    <button class="btn btn-primary" onclick="goSection(2)">¡Siguiente: Juego de Relacionar! →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 2: MATCHING ===== -->
+<div class="section" id="sec2">
+  <div class="section-title">🧩 ¡Relaciona las Palabras!</div>
+  <div class="section-subtitle">Une cada palabra en inglés con su significado en español.</div>
+
+  <div class="game-box" id="matchGame1">
+    <div class="game-title">🎯 Ronda 1 — ¡Toca para relacionar!</div>
+    <div class="game-instructions">📌 Toca una palabra en inglés (izquierda) y luego su traducción en español (derecha). Si aciertas, ¡ganas una estrella! ⭐</div>
+    <div class="match-grid">
+      <div class="match-col" id="matchLeft1"></div>
+      <div class="match-col" id="matchRight1"></div>
+    </div>
+    <div style="text-align:center;margin-top:16px;">
+      <button class="btn btn-orange" onclick="resetMatch(1)">🔄 Reintentar</button>
+    </div>
+    <div class="result-box" id="matchResult1"></div>
+  </div>
+
+  <div class="game-box" id="matchGame2">
+    <div class="game-title">🎯 Ronda 2 — ¡Más palabras!</div>
+    <div class="game-instructions">📌 ¡Mismas reglas! Une inglés con español.</div>
+    <div class="match-grid">
+      <div class="match-col" id="matchLeft2"></div>
+      <div class="match-col" id="matchRight2"></div>
+    </div>
+    <div style="text-align:center;margin-top:16px;">
+      <button class="btn btn-orange" onclick="resetMatch(2)">🔄 Reintentar</button>
+    </div>
+    <div class="result-box" id="matchResult2"></div>
+  </div>
+
+  <div style="text-align:center;">
+    <button class="btn btn-primary" onclick="goSection(3)">¡Siguiente: Juego de Memoria! →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: MEMORY ===== -->
+<div class="section" id="sec3">
+  <div class="section-title">🃏 ¡Juego de Memoria!</div>
+  <div class="section-subtitle">Encuentra los pares: emoji + nombre en inglés.</div>
+  <div class="game-box">
+    <div class="game-title">🧠 Voltea las cartas y encuentra las parejas</div>
+    <div class="game-instructions">📌 Toca dos cartas. Si el emoji y la palabra en inglés son del mismo objeto, ¡encontraste una pareja! ⭐</div>
+    <div style="text-align:center;margin-bottom:10px;">
+      <span style="font-weight:800;color:#6B7280;">Intentos: </span><span id="memAttempts" style="font-weight:900;color:var(--purple);">0</span>
+      <span style="margin-left:16px;font-weight:800;color:#6B7280;">Parejas: </span><span id="memMatches" style="font-weight:900;color:var(--green);">0</span> / <span id="memTotal">8</span>
+    </div>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-orange" onclick="initMemory()">🔄 Nueva partida</button>
+    </div>
+    <div class="result-box" id="memResult"></div>
+  </div>
+  <div style="text-align:center;margin-top:10px;">
+    <button class="btn btn-primary" onclick="goSection(4)">¡Siguiente: Quiz! →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: QUIZ ===== -->
+<div class="section" id="sec4">
+  <div class="section-title">❓ ¡Quiz de Vocabulario!</div>
+  <div class="section-subtitle">Lee la pista y elige la palabra correcta en inglés. ¡Mucha suerte! 🍀</div>
+  <div id="quizContainer"></div>
+  <div style="text-align:center;margin-top:8px;">
+    <button class="btn btn-orange" onclick="initQuiz()">🔄 Nuevo Quiz</button>
+    <button class="btn btn-primary" onclick="goSection(5)" style="margin-left:10px;">¡Siguiente: Escribir! →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 5: ESCRIBIR ===== -->
+<div class="section" id="sec5">
+  <div class="section-title">✍️ ¡Practica Escribiendo!</div>
+  <div class="section-subtitle">Escucha la pista y escribe la palabra en inglés. ¡Tú puedes! 💪</div>
+
+  <div class="game-box">
+    <div class="game-title">📝 Ejercicio 1: Rellena el espacio en blanco</div>
+    <div class="game-instructions">📌 Lee cada oración y escribe la palabra que falta en el espacio. ¡Usa las imágenes como pista!</div>
+    <div id="fillBlanks"></div>
+    <div style="text-align:center;margin-top:14px;">
+      <button class="btn btn-success" onclick="checkFill()">✔ Verificar respuestas</button>
+      <button class="btn btn-orange" onclick="initFill()" style="margin-left:8px;">🔄 Reiniciar</button>
+    </div>
+    <div class="result-box" id="fillResult"></div>
+  </div>
+
+  <div class="game-box">
+    <div class="game-title">🔤 Ejercicio 2: ¡Arma la oración!</div>
+    <div class="game-instructions">📌 Las palabras están desordenadas. Tócalas en el orden correcto para formar la oración. Si te equivocas, toca la respuesta para quitar la última palabra.</div>
+    <div id="scrambleContainer"></div>
+    <div style="text-align:center;margin-top:14px;">
+      <button class="btn btn-success" onclick="checkScramble()">✔ Verificar</button>
+      <button class="btn btn-orange" onclick="initScramble()" style="margin-left:8px;">🔄 Nueva oración</button>
+    </div>
+    <div class="result-box" id="scrambleResult"></div>
+  </div>
+
+  <div style="text-align:center;">
+    <button class="btn btn-primary" onclick="goSection(6)">¡Siguiente: Sopa de Letras! →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 6: WORD SEARCH ===== -->
+<div class="section" id="sec6">
+  <div class="section-title">🔍 ¡Sopa de Letras!</div>
+  <div class="section-subtitle">Busca las palabras del botiquín escondidas en la sopa de letras.</div>
+  <div class="game-box">
+    <div class="game-instructions">📌 Toca la primera letra de la palabra, luego toca la última. Si la línea de letras forma la palabra, ¡la encontraste! Las palabras pueden ir horizontal o verticalmente.</div>
+    <div style="margin-bottom:8px;font-weight:800;color:#374151;">Palabras encontradas: <span id="wsFoundCount" style="color:var(--purple);">0</span> / <span id="wsTotalCount">6</span></div>
+    <div class="wordsearch-wrap">
+      <div class="ws-grid" id="wsGrid"></div>
+    </div>
+    <div class="ws-word-list" id="wsWordList"></div>
+    <div style="text-align:center;margin-top:14px;">
+      <button class="btn btn-orange" onclick="initWordSearch()">🔄 Nueva Sopa</button>
+    </div>
+    <div class="result-box" id="wsResult"></div>
+  </div>
+  <div style="text-align:center;margin-top:10px;">
+    <button class="btn btn-primary" onclick="goSection(7)">¡Ver mi resultado final! →</button>
+  </div>
+</div>
+
+<!-- ===== SECTION 7: FINAL ===== -->
+<div class="section" id="sec7">
+  <div class="confetti-box">
+    <span class="confetti-emoji">🏆</span>
+    <div class="confetti-title">¡Clase Completada!</div>
+    <div class="confetti-msg">¡Lo hiciste increíble! Aprendiste todo el vocabulario de First Aid. 🩹❤️</div>
+    <div style="margin:20px 0;">
+      <div style="font-family:'Fredoka One',cursive;font-size:3rem;color:var(--purple);" id="finalStars">⭐ 0</div>
+      <div style="font-weight:800;color:#6B7280;margin-top:6px;">estrellas ganadas</div>
+    </div>
+    <div style="background:white;border-radius:18px;padding:20px;margin-top:16px;">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.25rem;color:var(--purple);margin-bottom:14px;">🩹 Repaso final — Escucha todas las palabras</div>
+      <div id="finalReview"></div>
+    </div>
+    <div style="margin-top:20px;">
+      <button class="btn btn-primary" onclick="goSection(0)">🔁 ¡Jugar de nuevo!</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== DATA =====================
+const vocab = [
+  { en: "Plasters", es: "Parche / curita", emoji: "🩹", phonetic: "/ˈplæs.tərz/", tts: "Plasters" },
+  { en: "Medicine bottle", es: "Medicamento en jarabe", emoji: "🍶", phonetic: "/ˈmed.ɪ.sɪn ˈbɒt.l̩/", tts: "Medicine bottle" },
+  { en: "Disposable mask", es: "Máscarilla desechable", emoji: "😷", phonetic: "/dɪˈspəʊ.zə.bl̩ mɑːsk/", tts: "Disposable mask" },
+  { en: "Disposable gloves", es: "Guantes desechables", emoji: "🧤", phonetic: "/dɪˈspəʊ.zə.bl̩ ɡlʌvz/", tts: "Disposable gloves" },
+  { en: "Cleaning wipes", es: "Toallitas de limpieza", emoji: "🧻", phonetic: "/ˈkliː.nɪŋ waɪps/", tts: "Cleaning wipes" },
+  { en: "Tissue", es: "Pañuelo desechable", emoji: "🤧", phonetic: "/ˈtɪʃ.uː/", tts: "Tissue" },
+  { en: "Tweezers", es: "Pinzas quirúrgicas", emoji: "🥢", phonetic: "/ˈtwiː.zərz/", tts: "Tweezers" },
+  { en: "Wrap bandage", es: "Vendaje envolvente", emoji: "🤕", phonetic: "/ræp ˈbæn.dɪdʒ/", tts: "Wrap bandage" },
+  { en: "Medical tape", es: "Cinta médica", emoji: "📏", phonetic: "/ˈmed.ɪ.kəl teɪp/", tts: "Medical tape" },
+  { en: "Thermometer", es: "Termómetro", emoji: "🌡️", phonetic: "/θərˈmɒm.ɪ.tər/", tts: "Thermometer" },
+  { en: "Ointment", es: "Crema / Ungüento", emoji: "🧴", phonetic: "/ˈɔɪnt.mənt/", tts: "Ointment" },
+  { en: "Scissors", es: "Tijera quirúrgica", emoji: "✂️", phonetic: "/ˈsɪz.ərz/", tts: "Scissors" },
+];
+
+let stars = 0;
+let currentSection = 0;
+const totalSections = 8;
+
+// ===================== TTS =====================
+function speak(text) {
+  if (!window.speechSynthesis) { showToast("⚠️ Tu navegador no soporta audio"); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.88;
+  u.pitch = 1.05;
+  // Try to get a good US voice
+  const voices = window.speechSynthesis.getVoices();
+  const usVoice = voices.find(v => v.lang === 'en-US' && v.name.toLowerCase().includes('samantha')) ||
+                  voices.find(v => v.lang === 'en-US' && v.name.toLowerCase().includes('zira')) ||
+                  voices.find(v => v.lang === 'en-US');
+  if (usVoice) u.voice = usVoice;
+  window.speechSynthesis.speak(u);
+}
+
+window.speechSynthesis.onvoiceschanged = () => {};
+
+// ===================== STARS =====================
+function addStar(n=1) {
+  stars += n;
+  document.getElementById('starsDisplay').textContent = `⭐ ${stars}`;
+  document.getElementById('finalStars').textContent = `⭐ ${stars}`;
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.min(100, Math.round((currentSection / (totalSections-1)) * 100));
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+// ===================== SECTIONS =====================
+function goSection(n) {
+  document.querySelectorAll('.section').forEach((s,i) => s.classList.toggle('active', i===n));
+  document.querySelectorAll('.nav-btn').forEach((b,i) => b.classList.toggle('active', i===n));
+  currentSection = n;
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (n===3) initMemory();
+  if (n===4) initQuiz();
+  if (n===5) { initFill(); initScramble(); }
+  if (n===6) initWordSearch();
+  if (n===7) buildFinalReview();
+}
+
+// ===================== TOAST =====================
+function showToast(msg, dur=2000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// ===================== SECTION 0: VOCAB =====================
+function buildVocab() {
+  const grid = document.getElementById('vocabGrid');
+  grid.innerHTML = '';
+  vocab.forEach((v,i) => {
+    const d = document.createElement('div');
+    d.className = `vocab-card vc-${i%12}`;
+    d.innerHTML = `
+      <span class="card-emoji">${v.emoji}</span>
+      <span class="card-en">${v.en}</span>
+      <span class="card-es">${v.es}</span>
+      <button class="sound-btn" onclick="event.stopPropagation();speak('${v.tts}')">🔊 Escuchar</button>
+    `;
+    d.onclick = () => { speak(v.tts); d.style.transform='scale(1.06)'; setTimeout(()=>d.style.transform='',300); };
+    grid.appendChild(d);
+  });
+}
+
+// ===================== SECTION 1: SPEAKING =====================
+function buildSpeaking() {
+  const list = document.getElementById('speakList');
+  list.innerHTML = '';
+  vocab.forEach(v => {
+    const d = document.createElement('div');
+    d.className = 'speak-card';
+    d.innerHTML = `
+      <div class="speak-emoji">${v.emoji}</div>
+      <div class="speak-text">
+        <div class="speak-en">${v.en}</div>
+        <div class="speak-es">${v.es}</div>
+        <div class="speak-phonetic">${v.phonetic}</div>
+      </div>
+      <button class="sound-btn" onclick="speak('${v.tts}')">🔊 Escuchar</button>
+    `;
+    list.appendChild(d);
+  });
+}
+
+// ===================== SECTION 2: MATCHING =====================
+let matchState = {};
+
+function shuffle(arr) { return [...arr].sort(()=>Math.random()-0.5); }
+
+function buildMatch(round, leftItems, rightItems) {
+  const lc = document.getElementById(`matchLeft${round}`);
+  const rc = document.getElementById(`matchRight${round}`);
+  lc.innerHTML = ''; rc.innerHTML = '';
+  matchState[round] = { selected: null, correct: 0, total: leftItems.length };
+
+  shuffle(leftItems).forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'match-item';
+    d.textContent = item.en;
+    d.dataset.key = item.en;
+    d.dataset.side = 'left';
+    d.onclick = () => handleMatch(round, d);
+    d.innerHTML = `<div>${item.emoji} ${item.en}</div><button class="sound-btn" style="margin-top:6px;" onclick="event.stopPropagation();speak('${item.tts}')">🔊</button>`;
+    lc.appendChild(d);
+  });
+
+  shuffle(leftItems).forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'match-item';
+    d.textContent = item.es;
+    d.dataset.key = item.en;
+    d.dataset.side = 'right';
+    d.onclick = () => handleMatch(round, d);
+    rc.appendChild(d);
+  });
+}
+
+function handleMatch(round, el) {
+  const state = matchState[round];
+  if (el.classList.contains('correct') || el.classList.contains('wrong')) return;
+
+  if (!state.selected) {
+    if (el.dataset.side !== 'left') { showToast('📌 Primero toca una palabra en inglés (izquierda)!'); return; }
+    state.selected = el;
+    el.classList.add('selected');
+  } else {
+    if (el.dataset.side !== 'right') {
+      state.selected.classList.remove('selected');
+      state.selected = el;
+      el.classList.add('selected');
+      return;
+    }
+    const left = state.selected;
+    const right = el;
+    if (left.dataset.key === right.dataset.key) {
+      left.classList.remove('selected'); left.classList.add('correct');
+      right.classList.add('correct');
+      state.correct++;
+      addStar(1);
+      showToast('🌟 ¡Correcto! ¡Muy bien!');
+      speak(left.dataset.key);
+      if (state.correct === state.total) {
+        const rb = document.getElementById(`matchResult${round}`);
+        rb.innerHTML = `<div class="result-score">⭐ ${state.correct}/${state.total}</div><div class="result-msg">¡Completaste la ronda ${round}! 🎉</div>`;
+        rb.classList.add('show');
+      }
+    } else {
+      left.classList.remove('selected'); left.classList.add('wrong');
+      right.classList.add('wrong');
+      showToast('❌ ¡Inténtalo de nuevo!');
+      setTimeout(() => { left.classList.remove('wrong'); right.classList.remove('wrong'); }, 700);
+    }
+    state.selected = null;
+  }
+}
+
+function resetMatch(round) {
+  const items = round === 1 ? vocab.slice(0,6) : vocab.slice(6,12);
+  buildMatch(round, items, items);
+  document.getElementById(`matchResult${round}`).classList.remove('show');
+}
+
+// ===================== SECTION 3: MEMORY =====================
+let memFlipped = [], memMatched = 0, memAttempts = 0, memLocked = false;
+
+function initMemory() {
+  memFlipped = []; memMatched = 0; memAttempts = 0; memLocked = false;
+  document.getElementById('memAttempts').textContent = 0;
+  document.getElementById('memMatches').textContent = 0;
+  document.getElementById('memResult').classList.remove('show');
+
+  // pick 8 from vocab
+  const pick = shuffle(vocab).slice(0,8);
+  document.getElementById('memTotal').textContent = pick.length;
+  document.getElementById('memMatches').parentElement.querySelector('#memTotal').textContent = pick.length;
+
+  // pairs: emoji card + word card
+  const pairs = [];
+  pick.forEach(v => {
+    pairs.push({ id: v.en, type: 'emoji', display: v.emoji, word: v.en, tts: v.tts });
+    pairs.push({ id: v.en, type: 'word', display: v.en, word: v.en, tts: v.tts });
+  });
+  const shuffled = shuffle(pairs);
+
+  const grid = document.getElementById('memoryGrid');
+  grid.innerHTML = '';
+  grid.style.gridTemplateColumns = `repeat(4,1fr)`;
+
+  shuffled.forEach((card, i) => {
+    const el = document.createElement('div');
+    el.className = 'mem-card';
+    el.dataset.id = card.id;
+    el.dataset.idx = i;
+    el.innerHTML = `
+      <div class="mem-front">❓</div>
+      <div class="mem-back">
+        <div class="mem-emoji">${card.type==='emoji'?card.display:'🔤'}</div>
+        <div>${card.type==='word'?card.display:''}</div>
+      </div>`;
+    el.onclick = () => flipMem(el, card);
+    grid.appendChild(el);
+  });
+}
+
+function flipMem(el, card) {
+  if (memLocked || el.classList.contains('flipped') || el.classList.contains('matched')) return;
+  el.classList.add('flipped');
+  speak(card.tts);
+  memFlipped.push({el, card});
+  if (memFlipped.length === 2) {
+    memLocked = true;
+    memAttempts++;
+    document.getElementById('memAttempts').textContent = memAttempts;
+    const [a, b] = memFlipped;
+    if (a.card.id === b.card.id && a.card.type !== b.card.type) {
+      a.el.classList.add('matched'); b.el.classList.add('matched');
+      memMatched++;
+      document.getElementById('memMatches').textContent = memMatched;
+      addStar(2);
+      showToast('🎉 ¡Par encontrado!');
+      memFlipped = []; memLocked = false;
+      const total = parseInt(document.getElementById('memTotal').textContent);
+      if (memMatched === total) {
+        const rb = document.getElementById('memResult');
+        rb.innerHTML = `<div class="result-score">🏆 ${memMatched}/${total} pares</div><div class="result-msg">¡Increíble! Encontraste todos los pares en ${memAttempts} intentos 🎊</div>`;
+        rb.classList.add('show');
+        addStar(5);
+      }
+    } else {
+      setTimeout(() => {
+        a.el.classList.remove('flipped'); b.el.classList.remove('flipped');
+        memFlipped = []; memLocked = false;
+      }, 1100);
+    }
+  }
+}
+
+// ===================== SECTION 4: QUIZ =====================
+function initQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  const shuffled = shuffle(vocab);
+  const questions = shuffled.slice(0,8);
+
+  questions.forEach((q, qi) => {
+    const wrong = shuffle(vocab.filter(v => v.en !== q.en)).slice(0,3);
+    const opts = shuffle([q, ...wrong]);
+    const qBox = document.createElement('div');
+    qBox.className = 'quiz-question';
+    qBox.innerHTML = `
+      <div class="quiz-q-text">❓ Pregunta ${qi+1}: ¿Cómo se llama esto en inglés?</div>
+      <span class="quiz-emoji-hint">${q.emoji} <small style="font-size:1rem;color:#9CA3AF;">(${q.es})</small></span>
+      <div class="quiz-options" id="qopts${qi}">
+        ${opts.map(o=>`<button class="quiz-opt" onclick="checkQuiz(this,'${o.en}','${q.en}',${qi},'${q.tts}')">${o.en}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfb${qi}"></div>`;
+    container.appendChild(qBox);
+  });
+}
+
+function checkQuiz(btn, chosen, correct, qi, tts) {
+  const opts = document.querySelectorAll(`#qopts${qi} .quiz-opt`);
+  opts.forEach(o => { o.classList.add('disabled'); if(o.textContent===correct) o.classList.add('correct'); });
+  const fb = document.getElementById(`qfb${qi}`);
+  fb.classList.add('show');
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    fb.classList.add('ok');
+    fb.textContent = '✅ ¡Correcto! ¡Excelente! 🌟';
+    addStar(2);
+    speak(tts);
+  } else {
+    btn.classList.add('wrong');
+    fb.classList.add('bad');
+    fb.textContent = `❌ La respuesta correcta es: ${correct}`;
+    speak(correct);
+  }
+}
+
+// ===================== SECTION 5: FILL BLANKS =====================
+const fillData = [
+  { emoji:'🌡️', sentence:'Use a ___ to measure your body temperature.', answer:'thermometer', hint:'mide la temperatura' },
+  { emoji:'🩹', sentence:'She put a ___ on the cut on her finger.', answer:'plaster', hint:'cura una herida pequeña' },
+  { emoji:'😷', sentence:'The doctor wore a ___ on his face.', answer:'disposable mask', hint:'protege la boca y nariz' },
+  { emoji:'✂️', sentence:'The nurse used ___ to cut the bandage.', answer:'scissors', hint:'corta cosas' },
+  { emoji:'🧤', sentence:'Put on ___ before touching the wound.', answer:'disposable gloves', hint:'protegen las manos' },
+  { emoji:'💊', sentence:'Apply some ___ on the rash.', answer:'ointment', hint:'crema medicinal' },
+  { emoji:'🏷️', sentence:'Secure the bandage with ___.', answer:'medical tape', hint:'pega el vendaje' },
+  { emoji:'🤧', sentence:'Use a ___ to clean your nose.', answer:'tissue', hint:'pañuelo desechable' },
+];
+
+function initFill() {
+  const container = document.getElementById('fillBlanks');
+  container.innerHTML = '';
+  document.getElementById('fillResult').classList.remove('show');
+  fillData.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'fill-item';
+    const parts = item.sentence.split('___');
+    d.innerHTML = `
+      <div class="fill-emoji">${item.emoji}</div>
+      <div class="fill-sentence">${parts[0]}<input type="text" class="fill-input" id="fill${i}" placeholder="escribe en inglés..." autocomplete="off">${parts[1]}</div>
+      <button class="sound-btn" onclick="speak('${item.answer}')">🔊</button>`;
+    container.appendChild(d);
+    // hint
+    const hint = document.createElement('div');
+    hint.style.cssText='font-size:0.78rem;color:#9CA3AF;font-weight:700;margin-left:56px;margin-top:-8px;margin-bottom:10px;';
+    hint.textContent = `💡 Pista: ${item.hint}`;
+    container.appendChild(hint);
+  });
+}
+
+function checkFill() {
+  let correct = 0;
+  fillData.forEach((item, i) => {
+    const inp = document.getElementById(`fill${i}`);
+    const val = inp.value.trim().toLowerCase();
+    const ans = item.answer.toLowerCase();
+    inp.classList.remove('correct','wrong');
+    if (val === ans || ans.includes(val) && val.length>3) {
+      inp.classList.add('correct');
+      correct++;
+      addStar(1);
+    } else {
+      inp.classList.add('wrong');
+    }
+  });
+  const rb = document.getElementById('fillResult');
+  rb.innerHTML = `<div class="result-score">${correct}/${fillData.length}</div><div class="result-msg">${correct>=6?'🏆 ¡Excelente trabajo!':correct>=4?'👍 ¡Muy bien, sigue practicando!':'💪 ¡No te rindas, inténtalo de nuevo!'}</div>`;
+  rb.classList.add('show');
+  showToast(`✅ ${correct} correctas de ${fillData.length}`);
+}
+
+// ===================== SECTION 5: SCRAMBLE =====================
+const scrambles = [
+  { words: ['I','use','a','thermometer','to','check','my','temperature'], es:'Uso un termómetro para revisar mi temperatura.' },
+  { words: ['Put','on','disposable','gloves','before','helping'], es:'Ponte guantes desechables antes de ayudar.' },
+  { words: ['The','nurse','applied','ointment','on','my','arm'], es:'La enfermera aplicó ungüento en mi brazo.' },
+  { words: ['Use','a','plaster','to','cover','the','cut'], es:'Usa una curita para cubrir el corte.' },
+  { words: ['She','wore','a','disposable','mask','at','the','hospital'], es:'Ella usó una máscarilla en el hospital.' },
+];
+let scrambleCurrent = null, scrambleAnswer = [], scrambleUsed = [];
+
+function initScramble() {
+  scrambleCurrent = shuffle(scrambles)[0];
+  scrambleAnswer = [];
+  scrambleUsed = new Array(scrambleCurrent.words.length).fill(false);
+  document.getElementById('scrambleResult').classList.remove('show');
+  renderScramble();
+}
+
+function renderScramble() {
+  const c = document.getElementById('scrambleContainer');
+  c.innerHTML = `
+    <div style="margin-bottom:8px;font-weight:700;color:#6B7280;">🇪🇸 Significado: <em>${scrambleCurrent.es}</em></div>
+    <div class="sentence-scramble" id="wordBank">${scrambleCurrent.words.map((w,i)=>`<span class="${scrambleUsed[i]?'used':''}" onclick="addWord('${w}',${i})">${w}</span>`).join('')}</div>
+    <div class="sentence-answer" id="answerZone">${scrambleAnswer.map((w,i)=>`<span onclick="removeWord(${i})">${w}</span>`).join('')}<span style="color:#D1D5DB;font-style:italic;font-size:0.85rem;">${scrambleAnswer.length===0?'Toca las palabras para armar la oración...':''}</span></div>`;
+}
+
+function addWord(w, idx) {
+  if (scrambleUsed[idx]) return;
+  scrambleUsed[idx] = true;
+  scrambleAnswer.push(w);
+  renderScramble();
+}
+
+function removeWord(idx) {
+  const removed = scrambleAnswer.splice(idx, 1)[0];
+  // find first occurrence of removed in original not already used elsewhere
+  const origIdx = scrambleCurrent.words.findIndex((w,i) => w===removed && scrambleUsed[i] && !scrambleAnswer.includes(w) || w===removed && scrambleUsed[i]);
+  // just reset all and re-mark used
+  scrambleUsed = new Array(scrambleCurrent.words.length).fill(false);
+  scrambleAnswer.forEach(aw => {
+    const fi = scrambleCurrent.words.findIndex((w,i)=>w===aw && !scrambleUsed[i]);
+    if(fi>=0) scrambleUsed[fi]=true;
+  });
+  renderScramble();
+}
+
+function checkScramble() {
+  const ans = scrambleAnswer.join(' ');
+  const correct = scrambleCurrent.words.join(' ');
+  const rb = document.getElementById('scrambleResult');
+  if (ans === correct) {
+    rb.innerHTML = `<div class="result-score">🌟 ¡Perfecto!</div><div class="result-msg">La oración es correcta: <strong>${correct}</strong></div>`;
+    rb.classList.add('show');
+    addStar(3);
+    speak(correct);
+  } else {
+    rb.innerHTML = `<div class="result-score" style="color:var(--red);">❌ Casi...</div><div class="result-msg">La oración correcta es: <strong>${correct}</strong></div>`;
+    rb.classList.add('show');
+    speak(correct);
+  }
+}
+
+// ===================== SECTION 6: WORD SEARCH =====================
+const wsWords = ['PLASTERS','TISSUE','TWEEZERS','SCISSORS','OINTMENT','BANDAGE'];
+let wsGrid = [], wsRows = 10, wsCols = 12, wsFoundWords = [], wsSelectedCells = [], wsWordColors = {};
+
+function initWordSearch() {
+  wsFoundWords = []; wsSelectedCells = [];
+  document.getElementById('wsFoundCount').textContent = 0;
+  document.getElementById('wsTotalCount').textContent = wsWords.length;
+  document.getElementById('wsResult').classList.remove('show');
+
+  // Build empty grid
+  wsGrid = Array.from({length:wsRows},()=>Array(wsCols).fill(''));
+  const placed = [];
+
+  // Place words
+  wsWords.forEach(word => {
+    let placed_ok = false;
+    for (let attempt=0; attempt<200 && !placed_ok; attempt++) {
+      const horiz = Math.random()>0.5;
+      let r,c;
+      if (horiz) { r=Math.floor(Math.random()*wsRows); c=Math.floor(Math.random()*(wsCols-word.length)); }
+      else { r=Math.floor(Math.random()*(wsRows-word.length)); c=Math.floor(Math.random()*wsCols); }
+      let ok=true;
+      const cells=[];
+      for(let k=0;k<word.length;k++){
+        const nr=r+(horiz?0:k), nc=c+(horiz?k:0);
+        if(wsGrid[nr][nc]!=='' && wsGrid[nr][nc]!==word[k]){ok=false;break;}
+        cells.push([nr,nc]);
+      }
+      if(ok){
+        cells.forEach(([nr,nc],k)=>wsGrid[nr][nc]=word[k]);
+        placed.push({word,cells});
+        placed_ok=true;
+      }
+    }
+  });
+
+  // Fill blanks
+  const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(let r=0;r<wsRows;r++) for(let c=0;c<wsCols;c++) if(!wsGrid[r][c]) wsGrid[r][c]=alpha[Math.floor(Math.random()*26)];
+
+  renderWordSearch(placed);
+}
+
+function renderWordSearch(placed) {
+  const gridEl = document.getElementById('wsGrid');
+  gridEl.style.gridTemplateColumns = `repeat(${wsCols},34px)`;
+  gridEl.innerHTML='';
+  for(let r=0;r<wsRows;r++) for(let c=0;c<wsCols;c++){
+    const cell=document.createElement('div');
+    cell.className='ws-cell';
+    cell.textContent=wsGrid[r][c];
+    cell.dataset.r=r; cell.dataset.c=c;
+    cell.onclick=()=>wsClickCell(cell,r,c,placed);
+    gridEl.appendChild(cell);
+  }
+
+  const wl=document.getElementById('wsWordList');
+  wl.innerHTML='';
+  wsWords.forEach(w=>{
+    const t=document.createElement('div');
+    t.className='ws-word-tag';
+    t.id='wstag_'+w;
+    t.innerHTML=`🔊 <span onclick="speak('${w.toLowerCase()}')" style="cursor:pointer">${w}</span>`;
+    wl.appendChild(t);
+  });
+}
+
+function wsClickCell(cell,r,c,placed){
+  if(wsSelectedCells.length===0){
+    wsSelectedCells=[{el:cell,r,c}];
+    cell.classList.add('selected');
+  } else if(wsSelectedCells.length===1){
+    wsSelectedCells.push({el:cell,r,c});
+    // get all cells in line
+    const a=wsSelectedCells[0], b=wsSelectedCells[1];
+    const cells=[];
+    if(a.r===b.r){ // horizontal
+      const minC=Math.min(a.c,b.c), maxC=Math.max(a.c,b.c);
+      for(let col=minC;col<=maxC;col++) cells.push([a.r,col]);
+    } else if(a.c===b.c){ // vertical
+      const minR=Math.min(a.r,b.r), maxR=Math.max(a.r,b.r);
+      for(let row=minR;row<=maxR;row++) cells.push([row,a.c]);
+    }
+    const word=cells.map(([r,c])=>wsGrid[r][c]).join('');
+    const colorIdx=wsFoundWords.length;
+
+    // clear selection
+    wsSelectedCells[0].el.classList.remove('selected');
+    wsSelectedCells=[];
+
+    const found=wsWords.find(w=>w===word&&!wsFoundWords.includes(w));
+    if(found){
+      wsFoundWords.push(found);
+      cells.forEach(([r,c])=>{
+        const el=document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`);
+        if(el){ el.className=`ws-cell found-${colorIdx%6}`; }
+      });
+      document.getElementById('wstag_'+found).classList.add('found');
+      document.getElementById('wsFoundCount').textContent=wsFoundWords.length;
+      addStar(2);
+      showToast(`🎉 ¡Encontraste "${found}"!`);
+      speak(found.toLowerCase());
+      if(wsFoundWords.length===wsWords.length){
+        const rb=document.getElementById('wsResult');
+        rb.innerHTML=`<div class="result-score">🏆 ¡Completada!</div><div class="result-msg">Encontraste todas las palabras 🎊</div>`;
+        rb.classList.add('show');
+        addStar(10);
+      }
+    } else {
+      showToast('🔍 No encontrada, ¡sigue buscando!');
+    }
+  }
+}
+
+// ===================== FINAL REVIEW =====================
+function buildFinalReview() {
+  const div=document.getElementById('finalReview');
+  div.innerHTML='';
+  vocab.forEach(v=>{
+    const d=document.createElement('div');
+    d.className='speak-card';
+    d.style.marginBottom='10px';
+    d.innerHTML=`
+      <div class="speak-emoji">${v.emoji}</div>
+      <div class="speak-text">
+        <div class="speak-en">${v.en}</div>
+        <div class="speak-es">${v.es}</div>
+      </div>
+      <button class="sound-btn" onclick="speak('${v.tts}')">🔊 Escuchar</button>`;
+    div.appendChild(d);
+  });
+  document.getElementById('finalStars').textContent=`⭐ ${stars}`;
+}
+
+// ===================== INIT =====================
+buildVocab();
+buildSpeaking();
+buildMatch(1, vocab.slice(0,6), vocab.slice(0,6));
+buildMatch(2, vocab.slice(6,12), vocab.slice(6,12));
+initMemory();
+initQuiz();
+initFill();
+initScramble();
+initWordSearch();
+
+// Preload voices
+window.speechSynthesis.getVoices();
+setTimeout(()=>window.speechSynthesis.getVoices(), 300);
+</script>
+</body>
+</html>
